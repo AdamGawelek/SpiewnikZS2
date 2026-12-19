@@ -22,5 +22,13 @@
   "skrzypi": {
     "title": "Skrzypi wóz",
     "lyrics": "Skrzypi wóz, wielki mróz, wielki mróz na ziemi\nSkrzypi wóz, wielki mróz, wielki mróz na ziemi\n\nTrzej królowie jadą\nZłoto, mirrę kładą\nHej, kolęda, kolęda\nTrzej królowie jadą\nZłoto, mirrę kładą\nHej kolęda, kolęda\n\nA komuż takiemu, Dzieciątku małemu\nA komuż takiemu, Dzieciątku małemu\n\nCóż to za Dzieciątko\nMusi być paniątko\nHej, kolęda, kolęda\nCóż to za Dzieciątko\nMusi być paniątko\nHej, kolęda, kolęda\n\nPasterze na lirze, na skrzypeczkach grali\nPasterze na lirze, na skrzypeczkach grali\n\nW tę stronę do szopy\nPrędko przybiegali\nHej, kolęda, kolęda\nW tę stronę do szopy\nPrędko przybiegali\nHej, kolęda, kolęda\n\nTo Jezus maluśki, to Dzieciątko krasne\nTo Jezus maluśki, to Dzieciątko krasne\n\nCichutkie, malutkie\nJak słoneczko jasne\nHej, kolęda, kolęda\nCichutkie, malutkie\nJak słoneczko jasne\nHej, kolęda, kolęda\n\nSkrzypi wóz, wielki mróz, wielki mróz na ziemi\nSkrzypi wóz, wielki mróz, wielki mróz na ziemi\n\nTrzej królowie jadą\nZłoto, mirrę kładą\nHej, kolęda, kolęda\nTrzej królowie jadą\nZłoto, mirrę kładą\nHej, kolęda, kolęda\nTrzej królowie jadą\nZłoto, mirrę kładą\nHej, kolęda, kolęda"
+  },
+"start": {
+    "title": "Jeszcze nie zaczeliśmy",
+    "lyrics": "<h1>Poczekajmy na rozpoczęcie!</h1>"
+  },
+  "koniec": {
+    "title": "To już jest koniec",
+    "lyrics": "<h1>jesteście wolni, możecie już iść!</h1>"
   }
 }
