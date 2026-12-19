@@ -25,10 +25,10 @@
   },
 "start": {
     "title": "Jeszcze nie zaczeliśmy",
-    "lyrics": "<h1>Poczekajmy na rozpoczęcie!</h1>"
+    "lyrics": "Zaczekajmy na rozpoczęcie!"
   },
   "koniec": {
     "title": "To już jest koniec",
-    "lyrics": "<h1>jesteście wolni, możecie już iść!</h1>"
+    "lyrics": "Jesteście wolni, możecie już iść!"
   }
 }
