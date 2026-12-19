@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Admina — Kolędowanie ZS2</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(180deg, #0b1f17 0%, #143628 100%);
+            color: #fdf6e3;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .song-btn {
+            min-height: 54px;
+            background-color: #184231;
+            color: #fdf6e3;
+            border: 1px solid #b31b2c;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+        }
+        .song-btn:active {
+            transform: scale(0.98);
+        }
+        .song-btn.active {
+            background: linear-gradient(135deg, #c92a35 0%, #9b1622 100%);
+            color: #fdf6e3;
+            border-color: #d4af37;
+            font-weight: 700;
+            box-shadow: 0 0 14px rgba(201, 42, 53, 0.55);
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased flex items-center justify-center p-4">
+
+    <div class="w-full max-w-md bg-[#0b1f17]/90 border-2 border-[#b31b2c] rounded-2xl p-5 shadow-2xl">
+        <div class="flex items-center justify-between mb-4 pb-3 border-b border-[#d4af37]/30">
+                <h1 class="text-xl font-bold text-[#d4af37]">Panel Admina ZS2</h1>
+                <p class="text-xs text-[#fdf6e3]/70">Przełączaj utwory na żywo dla wszystkich</p>
+            </div>
+            <span id="connBadge" class="text-xs px-2 py-1 rounded bg-[#184231] border border-[#d4af37]/30">Zablokowany</span>
+        </div>
+
+        <div id="pinGate" class="space-y-3">
+            <label for="pinInput" class="block text-sm text-[#fdf6e3]/90">Podaj PIN administratora:</label>
+            <input id="pinInput" type="password" inputmode="numeric" placeholder="np. 2026" class="w-full rounded-lg px-4 py-3 bg-[#143628] border border-[#d4af37]/50 text-[#fdf6e3] focus:outline-none focus:border-[#d4af37]" />
+            <button id="pinBtn" type="button" class="w-full rounded-lg py-3 font-bold bg-[#c92a35] hover:bg-[#9b1622] text-[#fdf6e3] border border-[#d4af37] cursor-pointer">
+                Odblokuj panel
+            </button>
+            <p id="pinError" class="text-xs text-[#ff8787] hidden">Nieprawidłowy PIN.</p>
+        </div>
+
+        <div id="controls" class="hidden space-y-4">
+            <div class="text-sm text-[#fdf6e3]/80 bg-[#143628] border border-[#d4af37]/30 rounded-lg px-3 py-2">
+                Teraz gra: <strong id="currentLabel" class="text-[#d4af37]">brak</strong>
+            </div>
+
+            <div class="grid grid-cols-1 gap-2.5">
+                <button type="button" data-song="dzisiaj" class="song-btn rounded-xl px-4 py-3 text-base text-left flex items-center justify-between cursor-pointer">
+                    <span>Dzisiaj w Betlejem</span>
+                    <span class="text-xs opacity-70">1</span>
+                </button>
+                <button type="button" data-song="jeden" class="song-btn rounded-xl px-4 py-3 text-base text-left flex items-center justify-between cursor-pointer">
+                    <span>Jeden dzień w roku</span>
+                    <span class="text-xs opacity-70">2</span>
+                </button>
+                <button type="button" data-song="skrzypi" class="song-btn rounded-xl px-4 py-3 text-base text-left flex items-center justify-between cursor-pointer">
+                    <span>Skrzypi wóz</span>
+                    <span class="text-xs opacity-70">3</span>
+                </button>
+                <button type="button" data-song="cicha" class="song-btn rounded-xl px-4 py-3 text-base text-left flex items-center justify-between cursor-pointer">
+                    <span>Cicha noc</span>
+                    <span class="text-xs opacity-70">4</span>
+                </button>
+                <button type="button" data-song="last" class="song-btn rounded-xl px-4 py-3 text-base text-left flex items-center justify-between cursor-pointer">
+                    <span>Last Christmas</span>
+                    <span class="text-xs opacity-70">5</span>
+                </button>
+                <button type="button" data-song="zs2" class="song-btn rounded-xl px-4 py-3 text-base text-left flex items-center justify-between cursor-pointer">
+                    <span>Piosenka świąteczna ZS2</span>
+                    <span class="text-xs opacity-70">6</span>
+                </button>
+            </div>
+
+            <p id="statusMsg" class="text-xs text-center text-[#fdf6e3]/70"></p>
+        </div>
+    </div>
+
+    <script>
+        const ADMIN_PIN = '2102';
+        // Musi być identyczny jak w index.html
+        const NTFY_TOPIC = 'koledowanie-zs2-zmien-ten-kanal';
+
+        const songNames = {
+            dzisiaj: 'Dzisiaj w Betlejem',
+            jeden: 'Jeden dzień w roku',
+            skrzypi: 'Skrzypi wóz',
+            cicha: 'Cicha noc',
+            last: 'Last Christmas',
+            zs2: 'Piosenka świąteczna ZS2'
+        };
+
+        const pinGate = document.getElementById('pinGate');
+        const pinInput = document.getElementById('pinInput');
+        const pinBtn = document.getElementById('pinBtn');
+        const pinError = document.getElementById('pinError');
+        const controls = document.getElementById('controls');
+        const connBadge = document.getElementById('connBadge');
+        const currentLabel = document.getElementById('currentLabel');
+        const statusMsg = document.getElementById('statusMsg');
+
+        function unlock() {
+            if (pinInput.value.trim() === ADMIN_PIN) {
+                pinGate.classList.add('hidden');
+                controls.classList.remove('hidden');
+                pinError.classList.add('hidden');
+                connBadge.textContent = 'Gotowy (ntfy)';
+                connBadge.classList.add('bg-[#9b1622]', 'border-[#d4af37]');
+            } else {
+                pinError.classList.remove('hidden');
+            }
+        }
+
+        pinBtn.addEventListener('click', unlock);
+        pinInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') unlock();
+        });
+
+        document.querySelectorAll('.song-btn').forEach(btn => {
+            btn.addEventListener('click', async () => {
+                const songId = btn.dataset.song;
+                try {
+                    const res = await fetch(`https://ntfy.sh/${NTFY_TOPIC}`, {
+                        method: 'POST',
+                        body: songId
+                    });
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+
+                    currentLabel.textContent = songNames[songId];
+                    document.querySelectorAll('.song-btn').forEach(b => {
+                        b.classList.toggle('active', b.dataset.song === songId);
+                    });
+                    statusMsg.textContent = `Wysłano: ${songNames[songId]}`;
+                } catch (err) {
+                    console.error(err);
+                    statusMsg.textContent = 'Błąd wysyłania. Sprawdź internet.';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
