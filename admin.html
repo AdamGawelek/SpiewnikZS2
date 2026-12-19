@@ -91,9 +91,9 @@
     </div>
 
     <script>
-        const ADMIN_PIN = '2102';
+        const ADMIN_PIN = '2026';
         // Musi być identyczny jak w index.html
-        const NTFY_TOPIC = 'koledowanie-zs2-zmien-ten-kanal';
+        const NTFY_TOPIC = 'koledowanie-zs2-8f4a9c2e';
 
         const songNames = {
             dzisiaj: 'Dzisiaj w Betlejem',
@@ -133,9 +133,11 @@
         document.querySelectorAll('.song-btn').forEach(btn => {
             btn.addEventListener('click', async () => {
                 const songId = btn.dataset.song;
+                statusMsg.textContent = 'Wysyłanie...';
                 try {
                     const res = await fetch(`https://ntfy.sh/${NTFY_TOPIC}`, {
                         method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
                         body: songId
                     });
                     if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -146,8 +148,8 @@
                     });
                     statusMsg.textContent = `Wysłano: ${songNames[songId]}`;
                 } catch (err) {
-                    console.error(err);
-                    statusMsg.textContent = 'Błąd wysyłania. Sprawdź internet.';
+                    console.error('Błąd wysyłania do ntfy:', err);
+                    statusMsg.textContent = `Błąd wysyłania (${err.message}). Sprawdź blokady przeglądarki lub sieć.`;
                 }
             });
         });
