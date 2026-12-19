@@ -7,25 +7,104 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
     <style>
         body {
-            background: linear-gradient(180deg, #0b1f17 0%, #143628 100%);
+            background: radial-gradient(circle at top center, #1b4a36 0%, #0b1f17 65%, #07140f 100%);
             color: #fdf6e3;
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+
+        .font-title {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        /* Subtelna animacja śniegu */
+        .snowflakes {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -10%;
+            color: rgba(253, 246, 227, 0.25);
+            user-select: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
         }
     </style>
 </head>
-<body class="min-h-screen antialiased">
+<body class="min-h-screen antialiased relative flex flex-col">
 
-    <main class="max-w-2xl mx-auto px-5 py-6">
-        <div class="flex items-center justify-between gap-3 mb-5 pb-2 border-b border-[#d4af37]/30">
-            <h1 id="songTitle" class="text-2xl font-bold text-[#d4af37]">Ładowanie...</h1>
-            <span id="liveStatus" class="text-xs px-2 py-1 rounded bg-[#184231] text-[#fdf6e3]/80 border border-[#d4af37]/30 whitespace-nowrap">Łączenie</span>
-        </div>
-        <div id="songLyrics" class="text-lg sm:text-xl leading-relaxed text-[#fdf6e3] space-y-5 whitespace-pre-line"></div>
+    <!-- Dekoracyjny śnieg w tle -->
+    <div class="snowflakes" aria-hidden="true">
+        <span class="snowflake" style="left: 8%; font-size: 14px; animation-duration: 14s; animation-delay: 0s;">❄</span>
+        <span class="snowflake" style="left: 22%; font-size: 10px; animation-duration: 18s; animation-delay: 3s;">•</span>
+        <span class="snowflake" style="left: 38%; font-size: 16px; animation-duration: 16s; animation-delay: 7s;">✦</span>
+        <span class="snowflake" style="left: 55%; font-size: 12px; animation-duration: 20s; animation-delay: 2s;">❄</span>
+        <span class="snowflake" style="left: 72%; font-size: 10px; animation-duration: 15s; animation-delay: 5s;">•</span>
+        <span class="snowflake" style="left: 88%; font-size: 15px; animation-duration: 17s; animation-delay: 1s;">❄</span>
+    </div>
+
+    <main class="relative z-10 w-full max-w-2xl mx-auto px-4 py-6 sm:py-10 flex-grow">
+        <!-- Górna belka -->
+        <header class="flex items-center justify-between gap-3 mb-4 px-1">
+            <div class="flex items-center gap-2 text-[#d4af37]/90 text-xs sm:text-sm font-medium tracking-wider uppercase">
+                <span>✦</span>
+                <span>Kolędowanie ZS2</span>
+            </div>
+            <span id="liveStatus" class="flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full bg-[#184231]/90 text-[#fdf6e3]/90 border border-[#d4af37]/30 whitespace-nowrap transition-colors duration-300">
+                <span id="liveDot" class="w-1.5 h-1.5 rounded-full bg-[#fdf6e3]/50"></span>
+                <span id="liveText">Łączenie</span>
+            </span>
+        </header>
+
+        <!-- Karta z tekstem kolędy -->
+        <article class="bg-[#0e291e]/75 backdrop-blur-sm border border-[#d4af37]/35 rounded-2xl shadow-2xl shadow-black/40 p-6 sm:p-8 relative overflow-hidden">
+            <!-- Delikatny złoty akcent na górnej krawędzi -->
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#d4af37] to-transparent opacity-70"></div>
+
+            <div class="text-center mb-6">
+                <h1 id="songTitle" class="font-title text-2xl sm:text-3xl font-bold text-[#e5c158] tracking-wide">
+                    Ładowanie...
+                </h1>
+                <!-- Ozdobny separator -->
+                <div class="flex items-center justify-center gap-3 mt-4 text-[#d4af37]/60">
+                    <span class="h-px w-12 sm:w-20 bg-gradient-to-r from-transparent to-[#d4af37]/50"></span>
+                    <span class="text-xs">✦</span>
+                    <span class="h-px w-12 sm:w-20 bg-gradient-to-l from-transparent to-[#d4af37]/50"></span>
+                </div>
+            </div>
+
+            <div id="songLyrics" class="text-lg sm:text-xl leading-relaxed text-[#fdf6e3]/95 space-y-5 whitespace-pre-line font-normal"></div>
+        </article>
     </main>
+
+    <footer class="relative z-10 text-center pb-6 text-xs text-[#fdf6e3]/40">
+        Wesołych Świąt • ZS2
+    </footer>
 
     <script>
         let songs = {};
@@ -60,14 +139,18 @@
     <script>
         const NTFY_TOPIC = 'koledowanie-zs2-8f4a9c2e';
         const statusEl = document.getElementById('liveStatus');
+        const liveText = document.getElementById('liveText');
+        const liveDot = document.getElementById('liveDot');
 
         function connectNtfy() {
             const es = new EventSource(`https://ntfy.sh/${NTFY_TOPIC}/sse?since=all`);
 
             es.onopen = () => {
-                statusEl.textContent = 'Na żywo';
-                statusEl.classList.remove('bg-[#184231]');
-                statusEl.classList.add('bg-[#9b1622]', 'border-[#d4af37]');
+                liveText.textContent = 'Na żywo';
+                statusEl.classList.remove('bg-[#184231]/90', 'border-[#d4af37]/30');
+                statusEl.classList.add('bg-[#8b1521]/90', 'border-[#d4af37]/70');
+                liveDot.classList.remove('bg-[#fdf6e3]/50');
+                liveDot.classList.add('bg-red-300', 'animate-pulse');
             };
 
             es.onmessage = (event) => {
@@ -87,9 +170,11 @@
             };
 
             es.onerror = () => {
-                statusEl.textContent = 'Offline';
-                statusEl.classList.remove('bg-[#9b1622]', 'border-[#d4af37]');
-                statusEl.classList.add('bg-[#184231]');
+                liveText.textContent = 'Offline';
+                statusEl.classList.remove('bg-[#8b1521]/90', 'border-[#d4af37]/70');
+                statusEl.classList.add('bg-[#184231]/90', 'border-[#d4af37]/30');
+                liveDot.classList.remove('bg-red-300', 'animate-pulse');
+                liveDot.classList.add('bg-[#fdf6e3]/50');
             };
         }
 
