@@ -15,165 +15,49 @@
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             -webkit-tap-highlight-color: transparent;
         }
-        .song-btn {
-            min-height: 44px;
-            background-color: #184231;
-            color: #fdf6e3;
-            border: 1px solid #b31b2c;
-            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-        }
-        .song-btn:hover {
-            background-color: #1f543e;
-        }
-        .song-btn.active {
-            background: linear-gradient(135deg, #c92a35 0%, #9b1622 100%);
-            color: #fdf6e3;
-            border-color: #d4af37;
-            font-weight: 700;
-            box-shadow: 0 0 12px rgba(201, 42, 53, 0.45);
-        }
     </style>
 </head>
 <body class="min-h-screen antialiased">
 
-    <nav class="sticky top-0 z-10 bg-[#0b1f17]/95 backdrop-blur-sm border-b-2 border-[#b31b2c] p-3">
-        <div class="max-w-2xl mx-auto grid grid-cols-2 sm:grid-cols-3 gap-2">
-            <button type="button" data-song="dzisiaj" onclick="selectSong('dzisiaj', this)" class="song-btn active rounded-lg px-3 py-2 text-sm leading-tight text-center cursor-pointer">
-                Dzisiaj w Betlejem
-            </button>
-            <button type="button" data-song="jeden" onclick="selectSong('jeden', this)" class="song-btn rounded-lg px-3 py-2 text-sm leading-tight text-center cursor-pointer">
-                Jeden dzień w roku
-            </button>
-            <button type="button" data-song="skrzypi" onclick="selectSong('skrzypi', this)" class="song-btn rounded-lg px-3 py-2 text-sm leading-tight text-center cursor-pointer">
-                Skrzypi wóz
-            </button>
-            <button type="button" data-song="cicha" onclick="selectSong('cicha', this)" class="song-btn rounded-lg px-3 py-2 text-sm leading-tight text-center cursor-pointer">
-                Cicha noc
-            </button>
-            <button type="button" data-song="last" onclick="selectSong('last', this)" class="song-btn rounded-lg px-3 py-2 text-sm leading-tight text-center cursor-pointer">
-                Last Christmas
-            </button>
-            <button type="button" data-song="zs2" onclick="selectSong('zs2', this)" class="song-btn rounded-lg px-3 py-2 text-sm leading-tight text-center cursor-pointer">
-                Piosenka świąteczna ZS2
-            </button>
-        </div>
-    </nav>
-
     <main class="max-w-2xl mx-auto px-5 py-6">
         <div class="flex items-center justify-between gap-3 mb-5 pb-2 border-b border-[#d4af37]/30">
-            <h1 id="songTitle" class="text-2xl font-bold text-[#d4af37]">Dzisiaj w Betlejem</h1>
-            <span id="liveStatus" class="text-xs px-2 py-1 rounded bg-[#184231] text-[#fdf6e3]/80 border border-[#d4af37]/30 whitespace-nowrap">Tryb lokalny</span>
+            <h1 id="songTitle" class="text-2xl font-bold text-[#d4af37]">Ładowanie...</h1>
+            <span id="liveStatus" class="text-xs px-2 py-1 rounded bg-[#184231] text-[#fdf6e3]/80 border border-[#d4af37]/30 whitespace-nowrap">Łączenie</span>
         </div>
         <div id="songLyrics" class="text-lg sm:text-xl leading-relaxed text-[#fdf6e3] space-y-5 whitespace-pre-line"></div>
     </main>
 
     <script>
-        const songs = {
-            dzisiaj: {
-                title: 'Dzisiaj w Betlejem',
-                lyrics: `Dzisiaj w Betlejem, dzisiaj w Betlejem
-Wesoła nowina,
-Że Panna czysta, że Panna czysta
-Porodziła Syna.
+        let songs = {};
+        let pendingSongId = 'dzisiaj';
 
-Chrystus się rodzi, nas oswobodzi,
-Anieli grają, króle witają,
-Pasterze śpiewają, bydlęta klękają,
-Cuda, cuda ogłaszają.
-
-Maryja Panna, Maryja Panna
-Dzieciątko piastuje,
-I Józef święty, i Józef święty
-Ono pielęgnuje.
-
-Chrystus się rodzi, nas oswobodzi...
-
-Choć w stajeneczce, choć w stajeneczce
-Panna Syna rodzi,
-Przecież On wkrótce, przecież On wkrótce
-Ludzi oswobodzi.
-
-Chrystus się rodzi, nas oswobodzi...
-
-I Trzej Królowie, i Trzej Królowie
-Od wschodu przybyli,
-I dary Panu, i dary Panu
-Kosztowne złożyli.
-
-Chrystus się rodzi, nas oswobodzi...`
-            },
-            jeden: {
-                title: 'Jeden dzień w roku',
-                lyrics: `[Wklej tutaj tekst utworu "Jeden dzień w roku" w kodzie HTML]`
-            },
-            skrzypi: {
-                title: 'Skrzypi wóz',
-                lyrics: `Skrzypi wóz, wielki mróz, wielki mróz na ziemi! (x2)
-Trzej królowie jadą, złoto, mirrę kładą,
-Hej, kolęda, kolęda!
-
-A komuż takiegóż, Dzieciątku małemu? (x2)
-Cóż to za Dzieciątko? Musi być paniątko!
-Hej, kolęda, kolęda!
-
-Pójdę ja do Niego, poproszę Go czego: (x2)
-Daj nam, Jezu miły, w duszy dużo siły!
-Hej, kolęda, kolęda!`
-            },
-            cicha: {
-                title: 'Cicha noc',
-                lyrics: `Cicha noc, święta noc,
-Pokój niesie ludziom wszem,
-A u żłóbka Matka Święta
-Czuwa sama uśmiechnięta
-Nad Dzieciątka snem,
-Nad Dzieciątka snem.
-
-Cicha noc, święta noc,
-Pastuszkowie od swych trzód
-Biegną wielce zadziwieni
-Za anielskim głosem pieni,
-Gdzie się spełnił cud,
-Gdzie się spełnił cud.
-
-Cicha noc, święta noc,
-Narodzony Boży Syn
-Pan wielkiego majestatu
-Niesie dziś całemu światu
-Odkupienie win,
-Odkupienie win.`
-            },
-            last: {
-                title: 'Last Christmas',
-                lyrics: `[Wklej tutaj tekst utworu "Last Christmas" w kodzie HTML]`
-            },
-            zs2: {
-                title: 'Piosenka świąteczna ZS2',
-                lyrics: `[Wklej tutaj tekst utworu "Piosenka świąteczna ZS2" w kodzie HTML]`
-            }
-        };
-
-        function selectSong(id, btnElement) {
+        function selectSong(id) {
+            pendingSongId = id;
             const song = songs[id];
             if (!song) return;
 
             document.getElementById('songTitle').textContent = song.title;
-            document.getElementById('songLyrics').textContent = song.lyrics;
-
-            document.querySelectorAll('.song-btn').forEach(btn => btn.classList.remove('active'));
-            const targetBtn = btnElement || document.querySelector(`.song-btn[data-song="${id}"]`);
-            if (targetBtn) {
-                targetBtn.classList.add('active');
-            }
-
+            document.getElementById('songLyrics').textContent = song.lyrics || song.note || '';
             window.scrollTo({ top: 0, behavior: 'instant' });
         }
 
-        selectSong('dzisiaj', document.querySelector('.song-btn'));
+        fetch('./songs.json')
+            .then((res) => {
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                return res.json();
+            })
+            .then((data) => {
+                songs = data;
+                selectSong(pendingSongId);
+            })
+            .catch((err) => {
+                console.error('Błąd ładowania songs.json:', err);
+                document.getElementById('songTitle').textContent = 'Błąd śpiewnika';
+                document.getElementById('songLyrics').textContent = 'Nie udało się wczytać pliku songs.json.';
+            });
     </script>
 
     <script>
-        // Musi być identyczny jak w admin.html
         const NTFY_TOPIC = 'koledowanie-zs2-8f4a9c2e';
         const statusEl = document.getElementById('liveStatus');
 
@@ -193,6 +77,8 @@ Odkupienie win.`
                         const songId = data.message.trim();
                         if (songs[songId]) {
                             selectSong(songId);
+                        } else {
+                            pendingSongId = songId;
                         }
                     }
                 } catch (err) {
@@ -201,7 +87,7 @@ Odkupienie win.`
             };
 
             es.onerror = () => {
-                statusEl.textContent = 'Offline (ręczny)';
+                statusEl.textContent = 'Offline';
                 statusEl.classList.remove('bg-[#9b1622]', 'border-[#d4af37]');
                 statusEl.classList.add('bg-[#184231]');
             };
